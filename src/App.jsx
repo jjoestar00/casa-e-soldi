@@ -1,34 +1,36 @@
+
 import Header from "./components/Header";
-import Card from "./components/Card";
 import "./App.css";
 import SalaryCalculator from "./components/SalaryCalculator";
 import FinancialData from "./components/FinancialData";
 
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
+import Home from "./pages/Home";
+import Stipendio from "./pages/Stipendio";
+import Casa from "./pages/Casa";
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
       <Header
         titolo="Casa e Soldi"
         sottotitolo="Impara a gestire i tuoi soldi, il lavoro e la casa"
       />
+
       <main>
-  <div className="cards-container">
-      <Card titolo="Stipendio" descrizione="Scopri RAL, stipendio netto e contratti." />
-
-      <Card titolo="Casa" descrizione="Scopri mutui, affitti e acquisto casa." />
-
-      <Card titolo="Calcolatori" descrizione="Calcola rate, TAN e TAEG." />
-</div>
-
-<SalaryCalculator />
-<FinancialData />
-
-</main>
-
-    </>
-    
+        <nav>
+  <Link to="/">Home</Link>
+  <Link to="/stipendio">Stipendio</Link>
+  <Link to="/casa">Casa</Link>
+</nav>
+        <Routes>
+  <Route path="/" element={<Home />} />
+  <Route path="/stipendio" element={<Stipendio />} />
+  <Route path="/casa" element={<Casa />} />
+</Routes>
+      </main>
+    </BrowserRouter>
   );
 }
 
