@@ -1,16 +1,18 @@
 :root {
-  font-family: Arial, sans-serif;
-  color: #1c2922;
-  background-color: #f4f6f4;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #183b2d;
+  background: #f4f8f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
 }
 
 #root {
-  width: 100%;
   min-height: 100vh;
 }

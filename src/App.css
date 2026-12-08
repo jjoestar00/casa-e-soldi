@@ -1,98 +1,194 @@
-
-/* RESET E STILE GENERALE */
-
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  background-color: #f4f6f4;
-  color: #1c2922;
-  font-family: Arial, sans-serif;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(220, 239, 226, 0.62), transparent 38rem),
+    #f4f8f5;
+  color: #183b2d;
 }
 
-/* HEADER */
-
 header {
-  background-color: #173c2b;
-  color: white;
-  padding: 30px 60px;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 8vw, 6.25rem) 1.5rem;
+  background: linear-gradient(125deg, #123f30 0%, #176145 58%, #287650 100%);
+  color: #fff;
+  text-align: center;
+}
+
+header::after {
+  position: absolute;
+  right: -5rem;
+  bottom: -11rem;
+  width: 25rem;
+  height: 25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.5rem rgba(255, 255, 255, 0.035),
+    0 0 0 5rem rgba(255, 255, 255, 0.025);
+  content: "";
+  pointer-events: none;
 }
 
 header h1 {
-  font-size: 32px;
-  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-size: clamp(2.2rem, 6vw, 3.75rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
 }
 
 header p {
-  color: #c5d8ca;
-  font-size: 16px;
+  position: relative;
+  z-index: 1;
+  max-width: 38rem;
+  margin: 0 auto;
+  color: #d3e8da;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.6;
 }
-
-/* CONTENUTO PRINCIPALE */
 
 main {
-  max-width: 1100px;
-  margin: 50px auto;
-  padding: 0 25px;
+  width: min(100% - 2.5rem, 70rem);
+  margin: 2rem auto 5rem;
 }
 
-/* TITOLI */
+main > nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 2rem;
+  padding: 0.45rem;
+  border: 1px solid #e4ede6;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(27, 73, 51, 0.07);
+}
+
+main > nav a {
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  color: #456455;
+  font-size: 0.94rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+main > nav a:hover {
+  background: #edf5ef;
+  color: #14583e;
+}
+
+main > nav a[aria-current="page"] {
+  background: #176145;
+  color: #fff;
+}
+
+h1,
+h2 {
+  color: #183b2d;
+  letter-spacing: -0.035em;
+}
 
 h2 {
-  font-size: 26px;
-  margin-bottom: 20px;
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
 }
-
-/* CARD */
 
 .card {
-  background-color: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem;
+  padding: clamp(1.4rem, 4vw, 2.1rem);
+  border: 1px solid #e3ece5;
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(25, 68, 46, 0.055);
 }
 
-/* PULSANTI */
+.card h1 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+}
+
+.card p {
+  color: #61776a;
+  line-height: 1.7;
+}
+
+.card input {
+  width: min(100%, 24rem);
+  min-height: 3rem;
+  margin: 0.5rem 0 1.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #d6e3d9;
+  border-radius: 0.7rem;
+  outline: none;
+  background: #fbfdfb;
+  color: #183b2d;
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.card input:focus {
+  border-color: #31805a;
+  box-shadow: 0 0 0 3px rgba(49, 128, 90, 0.15);
+}
 
 button {
-  background-color: #24734b;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #176145;
+  color: #fff;
   cursor: pointer;
-  font-size: 15px;
+  font: inherit;
+  font-weight: 650;
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
 button:hover {
-  background-color: #195536;
+  transform: translateY(-1px);
+  background: #104c36;
+}
+
+button:focus-visible,
+main > nav a:focus-visible {
+  outline: 3px solid #81b894;
+  outline-offset: 3px;
 }
 
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 600px) {
-  header {
-    padding: 25px;
-  }
-
-  header h1 {
-    font-size: 26px;
-  }
-
   main {
-    margin: 30px auto;
+    width: min(100% - 1.5rem, 70rem);
+    margin-top: 1.25rem;
+  }
+
+  main > nav {
+    width: 100%;
+    gap: 0.15rem;
+  }
+
+  main > nav a {
+    flex: 1;
+    padding: 0.7rem 0.5rem;
+    text-align: center;
+  }
+
+  .card {
+    border-radius: 1rem;
   }
 }
-
-
-

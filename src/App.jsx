@@ -5,7 +5,7 @@ import SalaryCalculator from "./components/SalaryCalculator";
 import FinancialData from "./components/FinancialData";
 import { SalaryProvider } from "./context/SalaryContext";
 
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Stipendio from "./pages/Stipendio";
@@ -16,15 +16,15 @@ function App() {
      <SalaryProvider>
     <BrowserRouter>
       <Header
-        titolo="Casa e Soldi"
+        titolo="Casa & Soldi"
         sottotitolo="Impara a gestire i tuoi soldi, il lavoro e la casa"
       />
 
       <main>
         <nav>
-  <Link to="/">Home</Link>
-  <Link to="/stipendio">Stipendio</Link>
-  <Link to="/casa">Casa</Link>
+  <NavLink to="/">Home</NavLink>
+  <NavLink to="/stipendio">Stipendio</NavLink>
+  <NavLink to="/casa">Casa</NavLink>
 </nav>
         <Routes>
   <Route path="/" element={<Home />} />
