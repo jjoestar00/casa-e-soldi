@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import SalaryContext from "../context/SalaryContext";
+import { useContext, useEffect } from "react";
 
 function SalaryCalculator (){
 
-const [stipendio, setStipendio] = useState(0);
+const { stipendio, setStipendio } = useContext(SalaryContext);
 const stipendioNetto = stipendio * 0.75;
 const trattenute = stipendio * 0.25;
 

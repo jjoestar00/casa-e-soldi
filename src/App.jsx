@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import "./App.css";
 import SalaryCalculator from "./components/SalaryCalculator";
 import FinancialData from "./components/FinancialData";
+import { SalaryProvider } from "./context/SalaryContext";
 
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
@@ -12,6 +13,7 @@ import Casa from "./pages/Casa";
 
 function App() {
   return (
+     <SalaryProvider>
     <BrowserRouter>
       <Header
         titolo="Casa e Soldi"
@@ -31,6 +33,7 @@ function App() {
 </Routes>
       </main>
     </BrowserRouter>
+   </SalaryProvider>
   );
 }
 
