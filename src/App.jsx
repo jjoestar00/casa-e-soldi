@@ -1,6 +1,9 @@
 import Header from "./components/Header";
 import Card from "./components/Card";
 import "./App.css";
+import SalaryCalculator from "./components/SalaryCalculator";
+
+
 
 function App() {
   return (
@@ -17,6 +20,9 @@ function App() {
 
       <Card titolo="Calcolatori" descrizione="Calcola rate, TAN e TAEG." />
 </div>
+
+<SalaryCalculator />
+
 </main>
 
     </>
