@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+import { useState, useEffect } from "react";
 
 function SalaryCalculator (){
 
@@ -7,9 +6,12 @@ const [stipendio, setStipendio] = useState(0);
 const stipendioNetto = stipendio * 0.75;
 const trattenute = stipendio * 0.25;
 
+useEffect(() => {
+  console.log("Calcolatore caricato!");
+}, []);
+
 
 return (
-
   <div className="card">
     <h2>Calcolatore stipendio</h2>
 
@@ -17,12 +19,14 @@ return (
       type="number"
       placeholder="Inserisci stipendio lordo"
       value={stipendio}
-onChange={(event) => setStipendio(Number(event.target.value))}
+      onChange={(event) => setStipendio(Number(event.target.value))}
     />
 
     <h2>Lordo: {stipendio} €</h2>
-<h2>Netto stimato: {stipendioNetto} €</h2>
-<p>Trattenute: {trattenute} €</p>
+
+    <p>Trattenute (25%): {trattenute} €</p>
+
+    <h2>Netto stimato: {stipendioNetto} €</h2>
   </div>
 );
 

@@ -2,6 +2,7 @@ import Header from "./components/Header";
 import Card from "./components/Card";
 import "./App.css";
 import SalaryCalculator from "./components/SalaryCalculator";
+import FinancialData from "./components/FinancialData";
 
 
 
@@ -22,6 +23,7 @@ function App() {
 </div>
 
 <SalaryCalculator />
+<FinancialData />
 
 </main>
 
