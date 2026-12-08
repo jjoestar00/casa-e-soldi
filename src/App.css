@@ -72,6 +72,12 @@ button:hover {
   background-color: #195536;
 }
 
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 600px) {
@@ -87,3 +93,6 @@ button:hover {
     margin: 30px auto;
   }
 }
+
+
+
